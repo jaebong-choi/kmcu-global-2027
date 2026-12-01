@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B안 · 모노컬러 스위스 그리드 — 2027 글로벌 현장학습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@page { size: A3 portrait; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#0a1220;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 48px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  word-break:keep-all;
+}
+.toolbar{
+  width:100%;max-width:1000px;background:#fff;border-radius:10px;
+  padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:13px;color:#333;
+}
+.toolbar .btns{display:flex;gap:8px;align-items:center}
+.toolbar input{border:1px solid #d4d4d4;border-radius:6px;padding:6px 10px;font-size:12px;width:240px}
+.toolbar button,.toolbar a{
+  border:1px solid #003893;background:#003893;color:#fff;border-radius:6px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;
+}
+.toolbar a.ghost{background:#fff;color:#003893}
+
+/* 스위스 그리드 · 계명 코발트 블루 단색 + 순백 + 시그널 레드 3색 체계 */
+.poster{
+  width:1000px;height:1414px;
+  background:#003893;
+  color:#ffffff;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);
+}
+
+/* 상단 메타 그리드 */
+.s-top{
+  display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.32);
+  padding:20px 48px 16px;
+  font-size:13px;font-weight:700;letter-spacing:.06em;
+}
+.s-top .s-brand-top{display:flex;align-items:center;gap:10px}
+.s-top .s-brand-top img{height:26px;display:block}
+.s-top div:nth-child(2){text-align:center;opacity:.85}
+.s-top div:nth-child(3){text-align:right;color:#FFD166}
+/* 좌측 하단 블루 그리드 은은한 교표 워터마크 */
+.wm-swiss{
+  position:absolute;left:-38px;bottom:168px;width:270px;
+  opacity:.065;filter:brightness(0) invert(1);pointer-events:none;z-index:0;
+}
+.poster > *:not(.wm-swiss){position:relative;z-index:1}
+
+/* 초대형 스위스 타이포 블록 */
+.s-hero{
+  padding:32px 48px 26px;
+  border-bottom:1px solid rgba(255,255,255,.32);
+  position:relative;
+}
+.s-giant{
+  display:flex;justify-content:space-between;align-items:baseline;
+  line-height:.88;letter-spacing:-.055em;font-weight:900;
+}
+.s-giant .y{font-size:188px;color:#ffffff}
+.s-giant .w{font-size:112px;color:#E63329;background:#fff;padding:10px 22px 14px;line-height:.9}
+.s-title-row{
+  margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+}
+.s-title-row h1{font-size:66px;font-weight:900;letter-spacing:-.04em;line-height:1.06}
+.s-title-row .sub{
+  text-align:right;font-size:19px;font-weight:600;line-height:1.45;color:rgba(255,255,255,.88);
+}
+
+/* 중단: 좌측 거대 숫자 그리드 + 우측 모노톤 실사 */
+.s-mid{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:1fr 1.08fr;
+  border-bottom:1px solid rgba(255,255,255,.32);
+}
+.s-nums{
+  display:grid;grid-template-rows:1fr 1fr 1fr;
+  border-right:1px solid rgba(255,255,255,.32);
+}
+.s-num{
+  padding:24px 36px 24px 48px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.s-num + .s-num{border-top:1px solid rgba(255,255,255,.32)}
+.s-num .k{font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.75;margin-bottom:6px;text-transform:uppercase}
+.s-num .v{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
+.s-num .v em{font-style:normal;font-size:22px;font-weight:700;margin-left:3px}
+.s-num.accent{background:#E63329}
+.s-num .d{font-size:14px;margin-top:6px;opacity:.92;font-weight:500}
+
+.s-photo-col{
+  display:flex;flex-direction:column;
+}
+.s-photo{
+  flex:1;position:relative;overflow:hidden;background:#002664;
+}
+/* 흑백 고대비 실사 + 코발트 듀오톤 틴트 */
+.s-photo img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:grayscale(100%) contrast(1.18);
+  mix-blend-mode:luminosity;opacity:.9;
+}
+.s-photo .label{
+  position:absolute;right:20px;bottom:18px;
+  background:#fff;color:#003893;font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 12px;
+}
+.s-nations{
+  padding:22px 36px;border-top:1px solid rgba(255,255,255,.32);
+  display:flex;flex-direction:column;gap:8px;
+}
+.s-nations .nk{font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.7;text-transform:uppercase}
+.s-nations .nv{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.s-nations .nv span{color:#FFD166}
+.s-nations .ns{font-size:13px;opacity:.82;line-height:1.45}
+
+/* 하단 순백 정보 밴드 */
+.s-foot{
+  background:#ffffff;color:#141413;
+  padding:28px 48px 30px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.sf-left{display:flex;flex-direction:column;gap:8px}
+.sf-brand{display:flex;align-items:center;gap:12px}
+.sf-brand img.emb{height:30px;display:block}
+.sf-brand img.lg{height:24px;display:block}
+.sf-brand span{font-size:14px;font-weight:800;color:#003893;border-left:1.5px solid #cbd5e1;padding-left:12px}
+.sf-period{font-size:22px;font-weight:900;letter-spacing:-.025em;color:#141413}
+.sf-period b{color:#E63329;margin-right:8px}
+.sf-meta{font-size:14px;font-weight:600;color:#475569}
+.sf-note{font-size:12px;color:#64748b}
+
+.sf-qr{display:flex;align-items:center;gap:14px}
+.sf-qr .qt{text-align:right;font-size:13.5px;font-weight:800;line-height:1.4;color:#003893}
+.sf-qr .qt small{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-top:2px}
+.sf-qr img{width:88px;height:88px;display:block;border:2px solid #003893;padding:4px}
+
+@media print{body{background:#fff;padding:0}.toolbar{display:none!important}.poster{box-shadow:none;width:100%;height:100vh}}
+body.capture{background:#fff;padding:0}
+body.capture .toolbar{display:none!important}
+body.capture .poster{box-shadow:none}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <b>B안 · 모노컬러 스위스 그리드 타이포 (Mono-color / International Style)</b>
+  <div class="btns">
+    <input id="qrIn" type="url" value="https://www.kmcu.ac.kr/global/" placeholder="배포 URL 입력 시 QR 변경">
+    <button onclick="window.print()">PDF 저장 / 인쇄</button>
+    <a class="ghost" href="poster_A_editorial.html">A안 보기</a>
+    <a class="ghost" href="poster_C_boarding.html">C안 보기</a>
+    <a class="ghost" href="index.html">웹사이트</a>
+  </div>
+</div>
+
+<div class="poster">
+  <img class="wm-swiss" src="assets/img/emblem.png" alt="" aria-hidden="true">
+  <header class="s-top">
+    <div class="s-brand-top"><img src="assets/img/emblem.png" alt="계명문화대학교"><span>KEIMYUNG COLLEGE UNIVERSITY</span></div>
+    <div>교육부 · 한국전문대학교육협의회 주관</div>
+    <div>PRE-RECRUITMENT</div>
+  </header>
+
+  <section class="s-hero">
+    <div class="s-giant">
+      <span class="y">2027</span>
+      <span class="w">16W</span>
+    </div>
+    <div class="s-title-row">
+      <h1>글로벌 현장학습</h1>
+      <div class="sub">해외 어학연수 8주 + 전공실습 8주<br>정규 24학점 인정 · 유아교육 12주</div>
+    </div>
+  </section>
+
+  <section class="s-mid">
+    <div class="s-nums">
+      <div class="s-num">
+        <div class="k">01 · Government + University</div>
+        <div class="v">1,080<em>만 원</em></div>
+        <div class="d">국가별 600~1,080만 원 지원 (교육·실습·숙박·항공일부)</div>
+      </div>
+      <div class="s-num accent">
+        <div class="k">02 · Priority Support</div>
+        <div class="v">+180<em>만 원</em></div>
+        <div class="d">취업취약계층 30% 우선선발 및 체제비 추가 · 파란사다리 우대</div>
+      </div>
+      <div class="s-num">
+        <div class="k">03 · Open Track (열린전형)</div>
+        <div class="v">0<em>점 OK</em></div>
+        <div class="d">지원 시 학점·어학 제한 없음 (7월 초까지 교내 대비반 취득)</div>
+      </div>
+    </div>
+
+    <div class="s-photo-col">
+      <div class="s-photo">
+        <img src="assets/img/ceremony.jpg" alt="계명문화대학교 해외파견 발대식">
+        <span class="label">KMCU GLOBAL OUTBOUND</span>
+      </div>
+      <div class="s-nations">
+        <div class="nk">Partner Countries · 5 Nations</div>
+        <div class="nv">영국 · 호주 · 캐나다(유아교육)<br><span>말레이시아(가산점)</span> · 일본</div>
+        <div class="ns">2학기 이상 수료 재학생(복학예정·심화 포함)<br>백신 요건 폐지 · 영국 ETA · 2027 최신 지침 적용</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="s-foot">
+    <div class="sf-left">
+      <div class="sf-brand">
+        <img class="emb" src="assets/img/emblem.png" alt="계명문화대학교 교표">
+        <img class="lg" src="assets/img/logo.png" alt="계명문화대학교">
+        <span>국제처 국제협력지원팀</span>
+      </div>
+      <div class="sf-period"><b>사전모집</b>2026. 12. ~ 2027. 1. 8.(금) 예정</div>
+      <div class="sf-meta">복지관 2층 국제처 · 053-589-7942 / 7886 · cjbong23@kmcu.ac.kr</div>
+      <div class="sf-note">※ 정식 모집(2~3월) 전 인력풀 확보 · 정식 모집까지 지원해야 최종 완료</div>
+    </div>
+    <div class="sf-qr">
+      <div class="qt">
+        1분 자격진단<br>&amp; 사전문의
+        <small>학점·어학·국가 선택</small>
+      </div>
+      <img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=003893&data=https%3A%2F%2Fjaebong-choi.github.io%2Fkmcu-global-2027%2F" alt="QR">
+    </div>
+  </footer>
+</div>
+
+<script>
+if (location.search.includes('capture=1')) document.body.classList.add('capture');
+document.getElementById('qrIn').addEventListener('input', e => {
+  const u = e.target.value.trim() || 'https://www.kmcu.ac.kr/global/';
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=003893&data=' + encodeURIComponent(u);
+});
+</script>
+</body>
+</html>

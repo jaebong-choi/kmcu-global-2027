@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 계명문화대학교 글로벌 현장학습 SNS 홍보 카드 (DESIGN.md)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#003d8f;
+  --accent:#d92b29;
+  --ink:#0d253d;
+  --ink-sub:#3b4d63;
+  --ink-mute:#64748d;
+  --canvas:#ffffff;
+  --canvas-cream:#f5f1e8;
+  --line:#e3e8ee;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#1c2530;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px;word-break:keep-all;
+}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* 정사각 SNS 카드 (1080 x 1080) — DESIGN.md 통일 시스템 */
+.sns{
+  width:1080px;height:1080px;
+  background:var(--canvas);color:var(--ink);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.45);
+}
+.stripe{height:10px;background:var(--brand);flex-shrink:0}
+.wm{
+  position:absolute;right:48px;top:92px;width:190px;
+  opacity:.05;filter:grayscale(100%);pointer-events:none;
+}
+.in{
+  position:relative;z-index:1;flex:1;min-height:0;
+  padding:38px 54px 32px;
+  display:flex;flex-direction:column;
+}
+.top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:20px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img.emb{height:34px;display:block}
+.brand img.lg{height:24px;display:block}
+.brand span{font-size:16px;font-weight:600;color:var(--ink-sub);border-left:1px solid var(--line);padding-left:12px}
+.ktag{font-size:16px;font-weight:700;color:var(--accent)}
+
+.head{padding:28px 0 24px}
+.head h1{font-size:66px;font-weight:900;line-height:1.1;letter-spacing:-.035em}
+.head h1 .blue{color:var(--brand)}
+.head p{margin-top:14px;font-size:22px;color:var(--ink-sub);font-weight:500;line-height:1.48}
+.head p b{color:var(--ink);font-weight:700}
+
+.photo{
+  flex:1;min-height:0;position:relative;
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  margin-bottom:22px;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .cap{
+  position:absolute;left:16px;bottom:16px;
+  background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:14px;font-weight:600;padding:6px 14px;border-radius:4px;
+  border:1px solid var(--line);
+}
+
+.cream{
+  background:var(--canvas-cream);border:1px solid #e6decb;border-radius:var(--radius);
+  padding:22px 26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;
+}
+.cc + .cc{border-left:1px solid #dbd1bc;padding-left:22px}
+.cc .k{font-size:14px;font-weight:600;color:var(--ink-mute)}
+.cc .v{font-size:31px;font-weight:900;letter-spacing:-.03em;margin-top:4px;line-height:1.15}
+.cc .v.blue{color:var(--brand)}
+.cc .v.red{color:var(--accent)}
+.cc .s{font-size:14px;color:var(--ink-sub);margin-top:5px}
+
+.foot{
+  background:var(--ink);color:#fff;
+  padding:24px 54px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.foot .l{font-size:19px;font-weight:700;line-height:1.48}
+.foot .l small{display:block;font-size:15px;font-weight:500;color:#b8c7d9;margin-top:3px}
+.foot .cta{
+  background:var(--accent);color:#fff;font-size:18px;font-weight:700;
+  padding:14px 26px;border-radius:9999px;white-space:nowrap;
+}
+
+body.capture{padding:0;background:#fff}
+body.capture .sns{box-shadow:none}
+</style>
+</head>
+<body>
+<div class="sns">
+  <div class="stripe"></div>
+  <img class="wm" src="assets/img/emblem.png" alt="" aria-hidden="true">
+  <div class="in">
+    <header class="top">
+      <div class="brand">
+        <img class="emb" src="assets/img/emblem.png" alt="계명문화대학교 교표">
+        <img class="lg" src="assets/img/logo.png" alt="계명문화대학교">
+        <span>국제처</span>
+      </div>
+      <div class="ktag tnum">2027 사전모집 · ~ 1. 8.(금) 예정</div>
+    </header>
+
+    <section class="head">
+      <h1><span class="blue tnum">2027</span> 글로벌 현장학습</h1>
+      <p>해외 어학연수 + 전공실습 <b>16주 파견</b> (정규 최대 24학점)<br>영국 · 호주 · 캐나다(유아교육) · 말레이시아(가산점) · 일본</p>
+    </section>
+
+    <div class="photo">
+      <img src="assets/img/malaysia_salon.jpg" alt="계명문화대학교 해외 현지 전공실습">
+      <span class="cap">계명문화대학교 해외 산업체 전공실습 현장</span>
+    </div>
+
+    <section class="cream tnum">
+      <div class="cc">
+        <div class="k">국고 + 교비 지원</div>
+        <div class="v blue">600~1,080만</div>
+        <div class="s">국가 권역별 차등 지원</div>
+      </div>
+      <div class="cc">
+        <div class="k">취업취약계층 추가</div>
+        <div class="v red">+60~180만</div>
+        <div class="s">30% 의무선발 · 파란사다리 우대</div>
+      </div>
+      <div class="cc">
+        <div class="k">열린전형 도전</div>
+        <div class="v">어학·학점 무관</div>
+        <div class="s">7월 초까지 교내 대비반 취득</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot tnum">
+    <div class="l">
+      계명문화대학교 국제처 (복지관 2층) · 053-589-7942
+      <small>정식 모집(2~3월) 전 인력풀 확보 · 2학기 이상 수료 재학생 대상</small>
+    </div>
+    <div class="cta">1분 자격진단 · 사전문의</div>
+  </footer>
+</div>
+
+<script>
+if (location.search.includes('capture=1')) document.body.classList.add('capture');
+</script>
+</body>
+</html>

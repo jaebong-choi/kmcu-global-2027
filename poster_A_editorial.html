@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A안 · 매거진 에디토리얼 — 2027 글로벌 현장학습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+@page { size: A3 portrait; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#1f1e1c;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 48px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  word-break:keep-all;
+}
+.toolbar{
+  width:100%;max-width:1000px;background:#fff;border-radius:10px;
+  padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:13px;color:#333;
+}
+.toolbar .btns{display:flex;gap:8px;align-items:center}
+.toolbar input{border:1px solid #d4d4d4;border-radius:6px;padding:6px 10px;font-size:12px;width:240px}
+.toolbar button,.toolbar a{
+  border:1px solid #141413;background:#141413;color:#fff;border-radius:6px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;
+}
+.toolbar a.ghost{background:#fff;color:#141413}
+
+/* A3 비율 캔버스 (1000 x 1414) — 따뜻한 종이 질감 오프화이트 */
+.poster{
+  width:1000px;height:1414px;
+  background:#F4F1EA;
+  color:#141413;
+  position:relative;overflow:hidden;
+  padding:46px 52px 44px;
+  display:flex;flex-direction:column;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+/* 미세한 종이 그레인 질감 */
+.poster::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.045;
+  background-image:radial-gradient(#000 0.7px, transparent 0.7px);
+  background-size:6px 6px;
+}
+
+/* 매거진 마스트헤드 */
+.masthead{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:2px solid #141413;border-bottom:1px solid #141413;
+  padding:11px 0;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+}
+.masthead .brand{display:flex;align-items:center;gap:10px}
+.masthead .brand img.emb{height:24px;display:block}
+.masthead .brand img.lg{height:20px;display:block;filter:contrast(1.05)}
+.masthead .issue{color:#D62828}
+/* 배경 은은한 공식 교표 워터마크 */
+.wm-emblem{
+  position:absolute;right:48px;top:116px;width:210px;
+  opacity:.055;filter:grayscale(100%);pointer-events:none;z-index:0;
+}
+.poster > *:not(.wm-emblem){position:relative;z-index:1}
+
+/* 에디토리얼 헤드라인 */
+.head{
+  display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:end;
+  padding:28px 0 24px;
+}
+.head h1{
+  font-size:78px;font-weight:900;line-height:1.02;letter-spacing:-.045em;color:#141413;
+}
+.head h1 .yr{
+  display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;
+  font-size:34px;font-weight:600;letter-spacing:.01em;color:#D62828;margin-bottom:6px;
+}
+.head-right{
+  border-left:1px solid #141413;padding-left:22px;padding-bottom:6px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.head-right .lead{font-size:21px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.head-right .sub{font-size:14.5px;color:#4a4843;line-height:1.5;font-weight:500}
+
+/* 메인 실사 프레임 (비대칭 매거진 크롭) */
+.visual{
+  position:relative;flex:1;min-height:0;
+  display:grid;grid-template-columns:1.85fr 1fr;gap:16px;
+  margin-bottom:26px;
+}
+.v-main{position:relative;overflow:hidden;background:#1c1b19}
+.v-main img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:contrast(1.04) saturate(.92);
+}
+.v-main .cap{
+  position:absolute;left:18px;bottom:16px;
+  background:#F4F1EA;color:#141413;
+  font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;
+}
+.v-side{display:flex;flex-direction:column;gap:16px}
+.v-sub{flex:1.15;overflow:hidden;position:relative;background:#1c1b19}
+.v-sub img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04) saturate(.92)}
+.v-sub .cap{
+  position:absolute;left:12px;bottom:12px;
+  background:#F4F1EA;color:#141413;font-size:11.5px;font-weight:700;padding:4px 9px;
+}
+.v-quote{
+  flex:0.85;border-top:2px solid #141413;border-bottom:1px solid #141413;
+  padding:18px 4px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.v-quote .qtag{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#D62828;text-transform:uppercase}
+.v-quote .bignum{font-size:50px;font-weight:900;letter-spacing:-.04em;line-height:1.05;margin:6px 0}
+.v-quote .bignum small{font-size:20px;font-weight:700;margin-left:2px}
+.v-quote p{font-size:13.5px;color:#3d3b36;line-height:1.48;font-weight:500}
+
+/* 하단 3단 에디토리얼 스펙 라인 (박스 없이 선으로만 구획) */
+.specs{
+  display:grid;grid-template-columns:1fr 1.15fr 1fr;
+  border-top:2px solid #141413;border-bottom:1px solid #141413;
+  padding:20px 0;gap:24px;
+}
+.sp{display:flex;flex-direction:column;gap:6px}
+.sp + .sp{border-left:1px solid #c9c4b8;padding-left:24px}
+.sp .idx{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:#787368;text-transform:uppercase}
+.sp .val{font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+.sp .val.red{color:#D62828}
+.sp .desc{font-size:13.5px;color:#4a4843;line-height:1.45;font-weight:500}
+
+/* 파견국 타이포 스트립 */
+.nations{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 0;border-bottom:1px solid #c9c4b8;
+  font-size:15.5px;font-weight:800;letter-spacing:.02em;
+}
+.nations .label{font-size:12px;font-weight:700;color:#787368;letter-spacing:.1em;text-transform:uppercase}
+.nations .list{display:flex;gap:22px;color:#141413}
+.nations .list b{color:#D62828}
+
+/* 최하단 푸터 + QR */
+.foot{
+  padding-top:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+}
+.foot-info{display:flex;flex-direction:column;gap:5px}
+.foot-info .period{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.foot-info .period span{color:#D62828;margin-right:8px}
+.foot-info .meta{font-size:13.5px;color:#4a4843;font-weight:600}
+.foot-info .tiny{font-size:12px;color:#787368;margin-top:2px}
+.foot-qr{display:flex;align-items:center;gap:14px}
+.foot-qr .qtxt{text-align:right;font-size:13px;line-height:1.45;font-weight:700}
+.foot-qr .qtxt small{display:block;font-size:11.5px;color:#787368;font-weight:500}
+.foot-qr img{width:84px;height:84px;display:block;border:1px solid #141413;padding:4px;background:#fff}
+
+@media print{body{background:#fff;padding:0}.toolbar{display:none!important}.poster{box-shadow:none;width:100%;height:100vh}}
+body.capture{background:#fff;padding:0}
+body.capture .toolbar{display:none!important}
+body.capture .poster{box-shadow:none}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <b>A안 · 매거진 실사 에디토리얼 (Photo-to-Poster / Muted Zine)</b>
+  <div class="btns">
+    <input id="qrIn" type="url" value="https://www.kmcu.ac.kr/global/" placeholder="배포 URL 입력 시 QR 변경">
+    <button onclick="window.print()">PDF 저장 / 인쇄</button>
+    <a class="ghost" href="poster_B_swiss.html">B안 보기</a>
+    <a class="ghost" href="poster_C_boarding.html">C안 보기</a>
+    <a class="ghost" href="index.html">웹사이트</a>
+  </div>
+</div>
+
+<div class="poster">
+  <img class="wm-emblem" src="assets/img/emblem.png" alt="" aria-hidden="true">
+  <header class="masthead">
+    <div class="brand">
+      <img class="emb" src="assets/img/emblem.png" alt="계명문화대학교 교표">
+      <img class="lg" src="assets/img/logo.png" alt="계명문화대학교">
+      <span>국제처 국제협력지원팀</span>
+    </div>
+    <div>교육부 · 한국전문대학교육협의회 주관</div>
+    <div class="issue">2027 PRE-RECRUITMENT</div>
+  </header>
+
+  <section class="head">
+    <h1>
+      <span class="yr">Global Field Training 2027</span>
+      글로벌<br>현장학습
+    </h1>
+    <div class="head-right">
+      <div class="lead">한 학기, 세계가<br>내 전공 캠퍼스가 됩니다.</div>
+      <div class="sub">해외 어학연수 8주 + 전공 산업체 실습 8주.<br>정규 24학점 인정 · 유아교육트랙 12주 별도 운영.</div>
+    </div>
+  </section>
+
+  <section class="visual">
+    <div class="v-main">
+      <img src="assets/img/malaysia_salon.jpg" alt="해외 현지 전공실습">
+      <span class="cap">OVERSEAS INTERNSHIP · 전공 현장실습</span>
+    </div>
+    <div class="v-side">
+      <div class="v-sub">
+        <img src="assets/img/canada_ece.jpg" alt="캐나다 유아교육트랙">
+        <span class="cap">CANADA ECE TRACK</span>
+      </div>
+      <div class="v-quote">
+        <div class="qtag">OPEN TRACK · 열린전형</div>
+        <div class="bignum">0점<small>OK</small></div>
+        <p>지원 시 <b>학점·어학성적 제한 없음.</b><br>예비선발 후 교내 대비반으로 2027년 7월 초까지 어학 취득.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="specs">
+    <div class="sp">
+      <div class="idx">01 · 국고 + 교비 지원</div>
+      <div class="val">최대 1,080만 원</div>
+      <div class="desc">국가별 600~1,080만 원<br>교육비·실습비·숙박·항공일부</div>
+    </div>
+    <div class="sp">
+      <div class="idx">02 · 취업취약계층 우대</div>
+      <div class="val red">+ 최대 180만 원</div>
+      <div class="desc">30% 우선선발 · 체제비 추가<br>파란사다리 수료자 우대선발</div>
+    </div>
+    <div class="sp">
+      <div class="idx">03 · 지원 대상</div>
+      <div class="val">2학기 이상 수료</div>
+      <div class="desc">재학생 · 복학예정 · 심화과정<br>백신 요건 폐지 · 최신 지침 반영</div>
+    </div>
+  </section>
+
+  <section class="nations">
+    <span class="label">Destinations</span>
+    <div class="list">
+      <span>영국</span>
+      <span>호주</span>
+      <span>캐나다(유아교육)</span>
+      <span><b>말레이시아(가산점)</b></span>
+      <span>일본</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-info">
+      <div class="period"><span>사전모집</span>2026. 12. — 2027. 1. 8.(금) 예정</div>
+      <div class="meta">계명문화대학교 국제처 (복지관 2층) · 053-589-7942 / 7886 · cjbong23@kmcu.ac.kr</div>
+      <div class="tiny">※ 본 사전모집은 2~3월 정식 모집 전 인력풀 확보이며, 정식 모집까지 지원해야 최종 완료됩니다.</div>
+    </div>
+    <div class="foot-qr">
+      <div class="qtxt">
+        1분 지원자격 진단<br>&amp; 사전문의 접수
+        <small>기관·지원금·홍보영상 확인</small>
+      </div>
+      <img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=141413&data=https%3A%2F%2Fjaebong-choi.github.io%2Fkmcu-global-2027%2F" alt="QR">
+    </div>
+  </footer>
+</div>
+
+<script>
+if (location.search.includes('capture=1')) document.body.classList.add('capture');
+document.getElementById('qrIn').addEventListener('input', e => {
+  const u = e.target.value.trim() || 'https://www.kmcu.ac.kr/global/';
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=141413&data=' + encodeURIComponent(u);
+});
+</script>
+</body>
+</html>

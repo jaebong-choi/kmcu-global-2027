@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 계명문화대학교 글로벌 현장학습 사전모집 포스터 (DESIGN.md)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+@page { size: A3 portrait; margin: 0; }
+:root{
+  --brand:#003d8f;
+  --accent:#d92b29;
+  --ink:#0d253d;
+  --ink-sub:#3b4d63;
+  --ink-mute:#64748d;
+  --canvas:#ffffff;
+  --canvas-soft:#f6f9fc;
+  --canvas-cream:#f5f1e8;
+  --line:#e3e8ee;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#1c2530;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 48px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  word-break:keep-all;
+}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* 담당자용 도구바 (인쇄·캡처 시 자동 숨김) */
+.toolbar{
+  width:100%;max-width:1000px;background:#fff;border-radius:8px;
+  padding:12px 16px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink);
+}
+.toolbar .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar input{border:1px solid #b8c7d9;border-radius:6px;padding:7px 10px;font-size:12.5px;width:250px}
+.toolbar button,.toolbar a{
+  border:1px solid var(--ink);background:var(--ink);color:#fff;
+  border-radius:9999px;padding:7px 14px;font-size:12.5px;font-weight:600;
+  cursor:pointer;text-decoration:none;
+}
+.toolbar button.red{background:var(--accent);border-color:var(--accent)}
+.toolbar a.line{background:#fff;color:var(--ink)}
+
+/* A3 비율 캔버스 (1000 x 1414) — DESIGN.md 인쇄 안내 책자 스타일 */
+.poster{
+  width:1000px;height:1414px;
+  background:var(--canvas);
+  color:var(--ink);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 24px 64px rgba(0,0,0,.42);
+}
+.top-stripe{height:8px;background:var(--brand);width:100%;flex-shrink:0}
+
+/* 배경 은은한 공식 교표 워터마크 */
+.wm-emblem{
+  position:absolute;right:44px;top:76px;width:190px;
+  opacity:.045;filter:grayscale(100%);pointer-events:none;z-index:0;
+}
+.p-main{
+  position:relative;z-index:1;
+  flex:1;min-height:0;
+  padding:30px 52px 24px;
+  display:flex;flex-direction:column;
+}
+
+/* 최상단 브랜드 마스트헤드 */
+.p-headbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:16px;border-bottom:1.5px solid var(--ink);
+}
+.p-brand{display:flex;align-items:center;gap:12px}
+.p-brand img.emb{height:30px;display:block}
+.p-brand img.lg{height:22px;display:block}
+.p-brand span{
+  font-size:14px;font-weight:600;color:var(--ink-sub);
+  border-left:1px solid var(--line);padding-left:12px;
+}
+.p-org{font-size:13.5px;font-weight:600;color:var(--ink-mute)}
+
+/* 타이틀 2단 블록 (좌측 대형 타이틀 + 우측 에디토리얼 스펙 시트) */
+.p-title-grid{
+  display:grid;grid-template-columns:1.32fr .68fr;gap:28px;align-items:end;
+  padding:26px 0 24px;
+}
+.p-kicker{
+  display:inline-block;
+  font-size:14px;font-weight:700;color:var(--accent);
+  margin-bottom:8px;
+}
+.p-title-grid h1{
+  font-size:64px;font-weight:900;line-height:1.07;letter-spacing:-.035em;color:var(--ink);
+}
+.p-title-grid h1 .blue{color:var(--brand)}
+.p-sub{
+  margin-top:12px;font-size:18.5px;font-weight:500;color:var(--ink-sub);line-height:1.48;
+}
+.p-sub b{color:var(--ink);font-weight:700}
+
+.p-side-spec{
+  border-left:1px solid var(--line);padding-left:22px;
+  display:grid;gap:10px;
+}
+.pss-item .pk{font-size:11.5px;font-weight:700;color:var(--ink-mute);letter-spacing:.04em}
+.pss-item .pv{font-size:16.5px;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:-.015em}
+.pss-item .pv.blue{color:var(--brand)}
+
+/* 중앙 실사 사진 2컷 + 일반/열린전형 대비 패널 */
+.p-media{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:1.52fr 1fr;gap:16px;
+  margin-bottom:22px;
+}
+.pm-left{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#eef2f6;
+}
+.pm-left img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-cap{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:4px;
+  border:1px solid var(--line);
+}
+.pm-right{display:flex;flex-direction:column;gap:16px;min-height:0}
+.pm-sub{
+  flex:1.05;position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#eef2f6;
+}
+.pm-sub img{width:100%;height:100%;object-fit:cover;display:block}
+
+.pm-tracks{
+  flex:0.95;background:var(--canvas-soft);
+  border:1px solid var(--line);border-top:3px solid var(--brand);
+  border-radius:var(--radius);padding:18px 20px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.pmt-open .ok-k{font-size:12.5px;font-weight:700;color:var(--brand)}
+.pmt-open .ok-v{font-size:28px;font-weight:900;letter-spacing:-.03em;color:var(--ink);line-height:1.18;margin-top:2px}
+.pmt-open .ok-d{font-size:13px;color:var(--ink-sub);line-height:1.45;margin-top:4px}
+.pmt-reg{
+  padding-top:11px;border-top:1px solid var(--line);
+  font-size:12.8px;color:var(--ink-sub);line-height:1.45;
+}
+.pmt-reg b{color:var(--ink);font-weight:700}
+
+/* 따뜻한 크림 인터루드 밴드 — 핵심 숫자 3개 */
+.p-cream{
+  background:var(--canvas-cream);
+  border:1px solid #e6decb;border-radius:var(--radius);
+  padding:22px 26px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;
+  margin-bottom:20px;
+}
+.pc-col + .pc-col{border-left:1px solid #dbd1bc;padding-left:24px}
+.pc-col .ck{font-size:13px;font-weight:600;color:var(--ink-mute)}
+.pc-col .cv{font-size:32px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-top:3px;line-height:1.15}
+.pc-col .cv.red{color:var(--accent)}
+.pc-col .cv.blue{color:var(--brand)}
+.pc-col .cd{font-size:13px;color:var(--ink-sub);margin-top:5px;line-height:1.45}
+
+/* 파견국 및 최신 기준 2줄 요약 */
+.p-meta{
+  border-top:1px solid var(--line);padding-top:14px;
+  display:grid;gap:7px;font-size:14px;
+}
+.p-meta-row{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:baseline}
+.p-meta-row .mk{font-size:12.5px;font-weight:700;color:var(--ink-mute)}
+.p-meta-row .mv{color:var(--ink);font-weight:600}
+.p-meta-row .mv .blue{color:var(--brand);font-weight:700}
+.p-meta-row .mv .sub{color:var(--ink-sub);font-weight:400}
+
+/* 하단 딥 네이비 푸터 밴드 */
+.p-foot{
+  background:var(--ink);color:#fff;
+  padding:24px 52px 26px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.pf-left{display:flex;flex-direction:column;gap:6px}
+.pf-deadline{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.pf-deadline .badge{
+  background:var(--accent);color:#fff;font-size:13px;font-weight:700;
+  padding:5px 12px;border-radius:9999px;
+}
+.pf-contact{font-size:15px;font-weight:600;color:#e6edf5}
+.pf-note{font-size:12.5px;color:#9eb0c4}
+
+.pf-qr{
+  background:#fff;color:var(--ink);border-radius:var(--radius);
+  padding:10px 15px;display:flex;align-items:center;gap:14px;flex-shrink:0;
+}
+.pf-qr img{width:84px;height:84px;display:block}
+.pf-qr .qt{font-size:13.5px;font-weight:800;line-height:1.4;color:var(--ink)}
+.pf-qr .qt em{font-style:normal;color:var(--brand);display:block;font-size:12px;margin-bottom:2px}
+.pf-qr .qt small{display:block;font-size:11.5px;font-weight:500;color:var(--ink-mute);margin-top:3px}
+
+@media print{body{background:#fff;padding:0}.toolbar{display:none!important}.poster{box-shadow:none;width:100%;height:100vh}}
+body.capture{background:#fff;padding:0}
+body.capture .toolbar{display:none!important}
+body.capture .poster{box-shadow:none}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <b>2027 글로벌 현장학습 사전모집 인쇄용 포스터 (DESIGN.md 기준)</b>
+  <div class="btns">
+    <input id="qrIn" type="url" value="https://jaebong-choi.github.io/kmcu-global-2027/" placeholder="배포 URL 입력 시 QR 자동 갱신">
+    <button class="red" onclick="window.print()">PDF 저장 / 인쇄</button>
+    <a class="line" href="poster_2027_sns.html">SNS 카드 보기</a>
+    <a class="line" href="index.html">랜딩페이지</a>
+  </div>
+</div>
+
+<div class="poster">
+  <div class="top-stripe"></div>
+  <img class="wm-emblem" src="assets/img/emblem.png" alt="" aria-hidden="true">
+
+  <div class="p-main">
+    <header class="p-headbar">
+      <div class="p-brand">
+        <img class="emb" src="assets/img/emblem.png" alt="계명문화대학교 교표">
+        <img class="lg" src="assets/img/logo.png" alt="계명문화대학교">
+        <span>국제처 국제협력지원팀</span>
+      </div>
+      <div class="p-org">교육부 · 한국전문대학교육협의회 주관</div>
+    </header>
+
+    <section class="p-title-grid tnum">
+      <div>
+        <div class="p-kicker">2027학년도 사전모집 · 정식 모집(2~3월) 전 인력풀 확보</div>
+        <h1><span class="blue">2027</span> 전문대학<br>글로벌 현장학습</h1>
+        <p class="p-sub">한 학기 <b>16주</b> 해외 대학 어학연수 + 현지 산업체 전공실습.<br>정규 최대 <b>24학점</b> 인정 · 유아교육트랙 <b>12주</b> 별도 운영.</p>
+      </div>
+      <div class="p-side-spec">
+        <div class="pss-item">
+          <div class="pk">DESTINATIONS</div>
+          <div class="pv blue">UK · AU · CA · MY · JP</div>
+        </div>
+        <div class="pss-item">
+          <div class="pk">DISPATCH PERIOD</div>
+          <div class="pv">2027. 09 ~ 12 (유아 06~09)</div>
+        </div>
+        <div class="pss-item">
+          <div class="pk">CURRICULUM</div>
+          <div class="pv">어학 4~8주 + 실습 8~12주</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-media">
+      <div class="pm-left">
+        <img src="assets/img/malaysia_salon.jpg" alt="해외 현지 산업체 전공실습">
+        <span class="pm-cap">해외 현지 산업체 전공 현장실습</span>
+      </div>
+      <div class="pm-right">
+        <div class="pm-sub">
+          <img src="assets/img/canada_ece.jpg" alt="캐나다 유아교육트랙 연수단">
+          <span class="pm-cap">캐나다 유아교육트랙 연수단</span>
+        </div>
+        <div class="pm-tracks tnum">
+          <div class="pmt-open">
+            <div class="ok-k">열린전형 (자유공모)</div>
+            <div class="ok-v">학점 · 어학 제한 없음</div>
+            <div class="ok-d">지원 시 성적 무관 · 예비선발 후 교내 어학 대비반으로 2027년 7월 초까지 어학 취득 시 최종합격</div>
+          </div>
+          <div class="pmt-reg">
+            <b>일반전형:</b> 평점 3.0 이상 + 공인어학 보유<br>(영어 TOEIC 550 · 토스 IM1(110) · OPIc NH / 일본어 JPT 415 등)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-cream tnum">
+      <div class="pc-col">
+        <div class="ck">국고 + 교비 지원 (1인)</div>
+        <div class="cv blue">600~1,080만 원</div>
+        <div class="cd">교육비·실습비·숙박비·항공일부·보험 지원 (권역별 차등)</div>
+      </div>
+      <div class="pc-col">
+        <div class="ck">취업취약계층 추가 체제비</div>
+        <div class="cv red">+60~180만 원</div>
+        <div class="cd">전체 30% 이상 의무선발 · 학자금 1~3구간 및 파란사다리 우대</div>
+      </div>
+      <div class="pc-col">
+        <div class="ck">정규 학점 · 지원 대상</div>
+        <div class="cv">최대 24학점</div>
+        <div class="cd">2학기 이상 수료 재학생 (복학예정·심화 포함 / 유아교육 4학기)</div>
+      </div>
+    </section>
+
+    <section class="p-meta">
+      <div class="p-meta-row">
+        <div class="mk">파견 예정 기관</div>
+        <div class="mv">영국(BSDC·CCCL) · 호주(TAFE·JCU) · 캐나다(CNA 유아교육) · <span class="blue">말레이시아(SEGi 가산점·K-Move)</span> · 일본</div>
+      </div>
+      <div class="p-meta-row">
+        <div class="mk">2027 최신 기준</div>
+        <div class="mv"><span class="sub">백신 2차 요건 폐지 · 영국 ETA 사전발급 필수 · 이러닝 필수과목 + 국내 사전교육 50~80시간 · 미기재 전공 사전 협의 가능</span></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="p-foot tnum">
+    <div class="pf-left">
+      <div class="pf-deadline">
+        <span class="badge">사전모집 마감</span>
+        <span>2027. 1. 8.(금) 17:00 예정</span>
+      </div>
+      <div class="pf-contact">계명문화대학교 복지관 2층 국제처 · 053-589-7942 / 7886 · cjbong23@kmcu.ac.kr</div>
+      <div class="pf-note">본 사전모집은 정식 모집 전 인력풀 확보이며, 2~3월 정식 모집 서류 접수까지 마쳐야 최종 신청이 완료됩니다.</div>
+    </div>
+    <div class="pf-qr">
+      <img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=0d253d&data=https%3A%2F%2Fjaebong-choi.github.io%2Fkmcu-global-2027%2F" alt="지원자격 진단 QR코드">
+      <div class="qt">
+        <em>QR 스캔 → 바로 확인</em>
+        1분 지원자격 진단<br>및 사전문의 접수
+        <small>학점·어학·관심국가 선택</small>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+// 캡처 모드(?capture=1)일 때 상단 도구바와 외부 여백 제거
+if (location.search.includes('capture=1')) document.body.classList.add('capture');
+document.getElementById('qrIn').addEventListener('input', e => {
+  const u = e.target.value.trim() || 'https://www.kmcu.ac.kr/global/';
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=0d253d&data=' + encodeURIComponent(u);
+});
+</script>
+</body>
+</html>

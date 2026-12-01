@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C안 · 캠퍼스 보딩패스 &amp; 하프톤 진 — 2027 글로벌 현장학습</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A3 portrait; margin: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#222;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 48px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  word-break:keep-all;
+}
+.toolbar{
+  width:100%;max-width:1000px;background:#fff;border-radius:10px;
+  padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:13px;color:#333;
+}
+.toolbar .btns{display:flex;gap:8px;align-items:center}
+.toolbar input{border:1px solid #d4d4d4;border-radius:6px;padding:6px 10px;font-size:12px;width:240px}
+.toolbar button,.toolbar a{
+  border:1px solid #18181b;background:#18181b;color:#fff;border-radius:6px;
+  padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;
+}
+.toolbar a.ghost{background:#fff;color:#18181b}
+
+/* 캠퍼스 보딩패스 & 하프톤 진 스타일 */
+.poster{
+  width:1000px;height:1414px;
+  background:#EAE6DC;
+  color:#18181b;
+  padding:38px;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+/* 하프톤 도트 배경 패턴 */
+.poster::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(0,56,147,.12) 1.1px, transparent 1.1px);
+  background-size:10px 10px;
+}
+
+/* 티켓 외곽 프레임 */
+.ticket{
+  position:relative;z-index:1;
+  flex:1;background:#FFFDF8;
+  border:2.5px solid #18181b;
+  display:flex;flex-direction:column;
+}
+
+/* 상단 보딩패스 헤더 바 */
+.t-bar{
+  background:#18181b;color:#FFFDF8;
+  padding:18px 34px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.t-bar .air{
+  font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:800;letter-spacing:.12em;
+  display:flex;align-items:center;gap:12px;
+}
+.t-bar .air .dot{width:10px;height:10px;border-radius:50%;background:#E63329;display:inline-block}
+.t-bar .flt{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600;color:#FFD166;letter-spacing:.08em}
+
+/* 출발 -> 도착 노선 블록 */
+.route{
+  display:grid;grid-template-columns:1fr auto 1.35fr;align-items:center;gap:20px;
+  padding:26px 34px 20px;
+  border-bottom:2px solid #18181b;
+}
+.port .code{font-family:"JetBrains Mono",monospace;font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.port .code.blue{color:#003893}
+.port .city{font-size:14px;font-weight:700;color:#52525b;margin-top:4px}
+.plane-line{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#E63329;
+}
+.plane-line svg{width:42px;height:42px;fill:#18181b}
+
+/* 메인 타이틀 & 실사 콜라주 + 여권 스탬프 */
+.t-body{
+  flex:1;min-height:0;
+  padding:28px 34px 24px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;
+}
+.t-title{display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.t-title h1{font-size:64px;font-weight:900;line-height:1.05;letter-spacing:-.04em}
+.t-title h1 mark{background:#FFD166;color:#18181b;padding:0 10px}
+.t-title .meta-box{
+  border:2px solid #18181b;padding:10px 16px;text-align:right;
+  font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:800;line-height:1.5;
+  background:#FFFDF8;flex-shrink:0;
+}
+.t-title .meta-box span{display:block;color:#E63329}
+
+/* 실사 사진 2장 + 하프톤/폴라로이드 느낌 + 스탬프 오버레이 */
+.t-stage{
+  position:relative;height:410px;margin:20px 0 18px;
+}
+.polaroid{
+  position:absolute;background:#fff;border:2px solid #18181b;
+  padding:12px 12px 34px;box-shadow:8px 8px 0 #18181b;
+}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) saturate(.95)}
+.polaroid .pc{
+  position:absolute;left:14px;bottom:8px;
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:800;color:#18181b;
+}
+.p1{left:0;top:10px;width:540px;height:375px;transform:rotate(-1.5deg)}
+.p2{right:6px;top:42px;width:360px;height:310px;transform:rotate(2.2deg);z-index:2}
+
+/* 여권 잉크 스탬프 2개 */
+.stamp{
+  position:absolute;z-index:4;
+  border:3px solid #E63329;color:#E63329;background:rgba(255,253,248,.92);
+  border-radius:50%;width:154px;height:154px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-weight:900;line-height:1.2;
+  box-shadow:inset 0 0 0 3px #FFFDF8, inset 0 0 0 5px #E63329;
+}
+.stamp.s1{right:265px;top:-14px;transform:rotate(-12deg)}
+.stamp.s1 .sm{font-size:11px;letter-spacing:.08em}
+.stamp.s1 .lg{font-size:24px;letter-spacing:-.03em;margin:2px 0}
+.stamp.s2{
+  border-radius:10px;width:auto;height:auto;padding:8px 16px;
+  border-color:#003893;color:#003893;box-shadow:none;
+  right:18px;bottom:4px;transform:rotate(-2.5deg);
+  font-size:15.5px;letter-spacing:-.02em;
+}
+/* 탑승권 보안 인장 워터마크 */
+.wm-pass{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);
+  width:380px;opacity:.05;filter:grayscale(100%);pointer-events:none;z-index:0;
+}
+.t-body > *:not(.wm-pass){position:relative;z-index:1}
+
+/* 티켓 정보 4칸 표 */
+.t-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:2px solid #18181b;background:#F6F3EC;
+}
+.t-cell{padding:14px 16px}
+.t-cell + .t-cell{border-left:2px solid #18181b}
+.t-cell .ck{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:800;color:#71717a;text-transform:uppercase}
+.t-cell .cv{font-size:21px;font-weight:900;margin-top:4px;letter-spacing:-.03em;color:#18181b}
+.t-cell .cv.red{color:#E63329}
+.t-cell .cv.blue{color:#003893}
+.t-cell .cs{font-size:12px;color:#52525b;margin-top:3px;font-weight:600}
+
+/* 절취선 (좌우 펀치홀) */
+.tear{
+  position:relative;height:28px;display:flex;align-items:center;
+}
+.tear::after{
+  content:"";width:100%;border-top:2.5px dashed #18181b;
+}
+.notch{
+  position:absolute;width:30px;height:30px;border-radius:50%;
+  background:#EAE6DC;border:2.5px solid #18181b;top:-1px;z-index:3;
+}
+.notch.l{left:-17px}
+.notch.r{right:-17px}
+
+/* 하단 스텁 (사전모집 + QR + 바코드) */
+.stub{
+  padding:18px 34px 26px;
+  display:flex;justify-content:space-between;align-items:center;gap:22px;
+}
+.stub-left{display:flex;flex-direction:column;gap:7px}
+.stub-brand{display:flex;align-items:center;gap:10px}
+.stub-brand img.emb{height:28px;display:block}
+.stub-brand img.lg{height:22px;display:block}
+.stub-brand span{font-size:13.5px;font-weight:800;color:#003893}
+.stub-period{font-size:22px;font-weight:900;letter-spacing:-.025em}
+.stub-period span{background:#E63329;color:#fff;font-size:13px;padding:3px 10px;margin-right:8px;vertical-align:middle}
+.stub-meta{font-size:13.5px;font-weight:600;color:#3f3f46}
+.stub-note{font-size:12px;color:#71717a}
+
+.stub-right{display:flex;align-items:center;gap:16px}
+.barcode{
+  width:28px;height:96px;
+  background:repeating-linear-gradient(180deg,#18181b 0 3px,transparent 3px 6px,#18181b 6px 8px,transparent 8px 13px,#18181b 13px 18px,transparent 18px 21px);
+  opacity:.85;
+}
+.stub-qr{display:flex;align-items:center;gap:12px;border:2px solid #18181b;padding:8px 12px;background:#fff}
+.stub-qr img{width:84px;height:84px;display:block}
+.stub-qr .qt{font-size:13px;font-weight:800;line-height:1.4}
+.stub-qr .qt small{display:block;font-size:11px;color:#71717a;font-weight:600;margin-top:2px}
+
+@media print{body{background:#fff;padding:0}.toolbar{display:none!important}.poster{box-shadow:none;width:100%;height:100vh}}
+body.capture{background:#fff;padding:0}
+body.capture .toolbar{display:none!important}
+body.capture .poster{box-shadow:none}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <b>C안 · 캠퍼스 보딩패스 &amp; 하프톤 진 (Boarding Pass / Halftone Zine)</b>
+  <div class="btns">
+    <input id="qrIn" type="url" value="https://www.kmcu.ac.kr/global/" placeholder="배포 URL 입력 시 QR 변경">
+    <button onclick="window.print()">PDF 저장 / 인쇄</button>
+    <a class="ghost" href="poster_A_editorial.html">A안 보기</a>
+    <a class="ghost" href="poster_B_swiss.html">B안 보기</a>
+    <a class="ghost" href="index.html">웹사이트</a>
+  </div>
+</div>
+
+<div class="poster">
+  <div class="ticket">
+    <header class="t-bar">
+      <div class="air"><span class="dot"></span>KMCU GLOBAL BOARDING PASS</div>
+      <div class="flt">FLIGHT KMCU-2027 · 16 WEEKS</div>
+    </header>
+
+    <section class="route">
+      <div class="port">
+        <div class="code">KMCU</div>
+        <div class="city">계명문화대학교 (대구) · 2학기 이상 수료</div>
+      </div>
+      <div class="plane-line">
+        <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        <span>NON-STOP</span>
+      </div>
+      <div class="port" style="text-align:right">
+        <div class="code blue">UK·AU·CA·MY·JP</div>
+        <div class="city">영국 · 호주 · 캐나다(유아교육) · 말레이시아(가산점) · 일본</div>
+      </div>
+    </section>
+
+    <section class="t-body">
+      <img class="wm-pass" src="assets/img/emblem.png" alt="" aria-hidden="true">
+      <div class="t-title">
+        <h1>2027 <mark>글로벌 현장학습</mark></h1>
+        <div class="meta-box">
+          GATE: 2027 FALL
+          <span>어학 8W + 실습 8W</span>
+          유아교육 12W (6~9월)
+        </div>
+      </div>
+
+      <div class="t-stage">
+        <div class="polaroid p1">
+          <img src="assets/img/malaysia_salon.jpg" alt="해외 전공실습">
+          <span class="pc">REAL INTERNSHIP // KMCU STUDENTS</span>
+        </div>
+        <div class="polaroid p2">
+          <img src="assets/img/canada_ece.jpg" alt="캐나다 유아교육트랙">
+          <span class="pc">CANADA ECE TRACK 12W</span>
+        </div>
+        <div class="stamp s1">
+          <span class="sm">OPEN TRACK</span>
+          <span class="lg">어학·학점<br>제한없음</span>
+          <span class="sm">열린전형 7월 취득</span>
+        </div>
+        <div class="stamp s2">★ 말레이시아 다권역 가산점 · K-Move 연계</div>
+      </div>
+
+      <div class="t-grid">
+        <div class="t-cell">
+          <div class="ck">SUPPORT</div>
+          <div class="cv blue">최대 1,080만</div>
+          <div class="cs">국가별 600~1,080만 원</div>
+        </div>
+        <div class="t-cell">
+          <div class="ck">EXTRA GRANT</div>
+          <div class="cv red">+180만 원</div>
+          <div class="cs">취약계층 30% 우선선발</div>
+        </div>
+        <div class="t-cell">
+          <div class="ck">CREDITS</div>
+          <div class="cv">최대 24학점</div>
+          <div class="cs">전공 정규학점 인정</div>
+        </div>
+        <div class="t-cell">
+          <div class="ck">2027 UPDATE</div>
+          <div class="cv">백신요건 폐지</div>
+          <div class="cs">영국 ETA · 최신 지침 반영</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tear"><span class="notch l"></span><span class="notch r"></span></div>
+
+    <footer class="stub">
+      <div class="stub-left">
+        <div class="stub-brand">
+          <img class="emb" src="assets/img/emblem.png" alt="계명문화대학교 교표">
+          <img class="lg" src="assets/img/logo.png" alt="계명문화대학교">
+          <span>국제처 국제협력지원팀 · 교육부·전문대교협 주관</span>
+        </div>
+        <div class="stub-period"><span>사전모집</span>2026. 12. ~ 2027. 1. 8.(금) 예정</div>
+        <div class="stub-meta">문의 · 복지관 2층 국제처 053-589-7942 / 7886 · cjbong23@kmcu.ac.kr</div>
+        <div class="stub-note">※ 2~3월 정식 모집 전 인력풀 확보 (정식 모집까지 지원 필수)</div>
+      </div>
+      <div class="stub-right">
+        <div class="barcode"></div>
+        <div class="stub-qr">
+          <img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=18181b&data=https%3A%2F%2Fjaebong-choi.github.io%2Fkmcu-global-2027%2F" alt="QR">
+          <div class="qt">
+            스캔하고<br>1분 자격진단<br>&amp; 사전문의
+            <small>홍보영상 · 지원금</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+if (location.search.includes('capture=1')) document.body.classList.add('capture');
+document.getElementById('qrIn').addEventListener('input', e => {
+  const u = e.target.value.trim() || 'https://www.kmcu.ac.kr/global/';
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=18181b&data=' + encodeURIComponent(u);
+});
+</script>
+</body>
+</html>
