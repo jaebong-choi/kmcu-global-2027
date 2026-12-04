@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 계명문화대학교 글로벌 현장학습 사업설명회 포스터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+@page { size: A3 portrait; margin: 0; }
+:root{
+  --brand:#003d8f;
+  --accent:#d92b29;
+  --ink:#0d253d;
+  --ink-sub:#3b4d63;
+  --ink-mute:#64748d;
+  --canvas:#ffffff;
+  --canvas-soft:#f6f9fc;
+  --canvas-cream:#f5f1e8;
+  --line:#e3e8ee;
+  --radius:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#1c2530;
+  font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px 16px 48px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  word-break:keep-all;
+}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* 담당자용 도구바 (인쇄·캡처 시 자동 숨김) */
+.toolbar{
+  width:100%;max-width:1000px;background:#fff;border-radius:8px;
+  padding:12px 16px;margin-bottom:18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink);
+}
+.toolbar .btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar input{border:1px solid #b8c7d9;border-radius:6px;padding:7px 10px;font-size:12.5px;width:250px}
+.toolbar button,.toolbar a{
+  border:1px solid var(--ink);background:var(--ink);color:#fff;
+  border-radius:9999px;padding:7px 14px;font-size:12.5px;font-weight:600;
+  cursor:pointer;text-decoration:none;
+}
+.toolbar button.red{background:var(--accent);border-color:var(--accent)}
+.toolbar a.line{background:#fff;color:var(--ink)}
+
+/* A3 비율 캔버스 (1000 x 1414) */
+.poster{
+  width:1000px;height:1414px;
+  background:var(--canvas);
+  color:var(--ink);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 24px 64px rgba(0,0,0,.42);
+}
+.top-stripe{height:8px;background:var(--brand);width:100%;flex-shrink:0}
+
+.wm-emblem{
+  position:absolute;right:44px;top:76px;width:190px;
+  opacity:.045;filter:grayscale(100%);pointer-events:none;z-index:0;
+}
+.p-main{
+  position:relative;z-index:1;
+  flex:1;min-height:0;
+  padding:30px 52px 22px;
+  display:flex;flex-direction:column;
+}
+
+/* 마스트헤드 */
+.p-headbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:16px;border-bottom:1.5px solid var(--ink);
+}
+.p-brand{display:flex;align-items:center;gap:12px}
+.p-brand img.emb{height:30px;display:block}
+.p-brand img.lg{height:22px;display:block}
+.p-brand span{
+  font-size:14px;font-weight:600;color:var(--ink-sub);
+  border-left:1px solid var(--line);padding-left:12px;
+}
+.p-org{font-size:13.5px;font-weight:600;color:var(--ink-mute)}
+
+/* 타이틀 2단 블록 */
+.p-title-grid{
+  display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:end;
+  padding:24px 0 22px;
+}
+.p-kicker{
+  display:inline-block;
+  font-size:14px;font-weight:700;color:var(--accent);
+  margin-bottom:8px;
+}
+.p-title-grid h1{
+  font-size:64px;font-weight:900;line-height:1.07;letter-spacing:-.035em;color:var(--ink);
+}
+.p-title-grid h1 .blue{color:var(--brand)}
+.p-sub{
+  margin-top:12px;font-size:18.5px;font-weight:500;color:var(--ink-sub);line-height:1.48;
+}
+.p-sub b{color:var(--ink);font-weight:700}
+
+/* 우측 설명회 개요 (일시·장소·대상) */
+.p-side-spec{
+  border-left:1px solid var(--line);padding-left:22px;
+  display:grid;gap:12px;
+}
+.pss-item .pk{font-size:11.5px;font-weight:700;color:var(--ink-mute);letter-spacing:.04em}
+.pss-item .pv{font-size:17px;font-weight:800;color:var(--ink);margin-top:2px;letter-spacing:-.015em;line-height:1.35}
+.pss-item .pv.blue{color:var(--brand);font-size:21px}
+.pss-item .pv.tbd{color:var(--accent)}
+.pss-item .pv small{display:block;font-size:12.5px;font-weight:500;color:var(--ink-sub);margin-top:2px;letter-spacing:0}
+
+/* 사진 + 설명회 안내 내용 */
+.p-media{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:1.42fr 1.08fr;gap:16px;
+  margin-bottom:20px;
+}
+.pm-left{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#eef2f6;
+}
+.pm-left img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-cap{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:4px;
+  border:1px solid var(--line);
+}
+.pm-right{display:flex;flex-direction:column;gap:14px;min-height:0}
+.pm-sub{
+  flex:0.8;min-height:0;position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:#eef2f6;
+}
+.pm-sub img{width:100%;height:100%;object-fit:cover;display:block}
+
+.pm-sched{
+  flex:1.2;background:var(--canvas-soft);
+  border:1px solid var(--line);border-top:3px solid var(--brand);
+  border-radius:var(--radius);padding:17px 20px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.pms-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding-bottom:9px;border-bottom:1px solid var(--line);
+}
+.pms-head h2{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pms-head span{font-size:11.5px;font-weight:600;color:var(--brand)}
+.pms-list{list-style:none;display:grid;gap:9px;margin:10px 0}
+.pms-list li{
+  display:grid;grid-template-columns:30px 1fr;gap:8px;
+  font-size:14px;align-items:baseline;line-height:1.4;
+}
+.pms-list .no{font-weight:800;color:var(--brand);font-size:13px}
+.pms-list .dd{color:var(--ink-sub);font-weight:500}
+.pms-list .dd b{color:var(--ink);font-weight:700}
+.pms-foot{
+  font-size:11.8px;color:var(--ink-mute);
+  padding-top:8px;border-top:1px solid var(--line);
+}
+
+/* 크림 밴드 — 핵심 숫자 */
+.p-cream{
+  background:var(--canvas-cream);
+  border:1px solid #e6decb;border-radius:var(--radius);
+  padding:20px 26px;
+  display:grid;grid-template-columns:1.05fr .95fr 1.1fr;gap:22px;
+  margin-bottom:16px;
+}
+.pc-col + .pc-col{border-left:1px solid #dbd1bc;padding-left:22px}
+.pc-col .ck{font-size:13px;font-weight:600;color:var(--ink-mute)}
+.pc-col .cv{font-size:31px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-top:3px;line-height:1.15}
+.pc-col .cv.red{color:var(--accent)}
+.pc-col .cv.blue{color:var(--brand)}
+.pc-col .cd{font-size:13px;color:var(--ink-sub);margin-top:5px;line-height:1.45}
+
+/* 사업 개요 표 + 안내 */
+.p-notice-wrap{
+  border-top:1px solid var(--line);padding-top:13px;
+  display:grid;gap:8px;
+}
+.p-meta-row{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:baseline;font-size:14px}
+.p-meta-row .mk{font-size:12.5px;font-weight:700;color:var(--ink-mute)}
+.p-meta-row .mv{color:var(--ink);font-weight:600}
+.p-meta-row .mv .sub{color:var(--ink-sub);font-weight:400}
+.p-meta-row .mv .hi{color:var(--accent);font-weight:700}
+
+.p-tbd-banner{
+  background:#f4f7fb;border:1px solid #d5e0ee;border-left:3.5px solid var(--brand);
+  border-radius:6px;padding:9px 14px;margin-top:2px;
+  font-size:13px;color:var(--ink);line-height:1.45;font-weight:500;
+}
+.p-tbd-banner b{color:var(--brand);font-weight:700}
+
+/* 푸터 */
+.p-foot{
+  background:var(--ink);color:#fff;
+  padding:23px 52px 25px;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.pf-left{display:flex;flex-direction:column;gap:6px}
+.pf-deadline{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.pf-deadline .badge{
+  background:var(--accent);color:#fff;font-size:13px;font-weight:700;
+  padding:5px 12px;border-radius:9999px;
+}
+.pf-contact{font-size:15px;font-weight:600;color:#e6edf5}
+.pf-note{font-size:12.5px;color:#b2c3d6}
+
+.pf-qr{
+  background:#fff;color:var(--ink);border-radius:var(--radius);
+  padding:10px 15px;display:flex;align-items:center;gap:14px;flex-shrink:0;
+}
+.pf-qr img{width:84px;height:84px;display:block}
+.pf-qr .qt{font-size:13.5px;font-weight:800;line-height:1.4;color:var(--ink)}
+.pf-qr .qt em{font-style:normal;color:var(--brand);display:block;font-size:12px;margin-bottom:2px}
+.pf-qr .qt small{display:block;font-size:11.5px;font-weight:500;color:var(--ink-mute);margin-top:3px}
+
+@media print{body{background:#fff;padding:0}.toolbar{display:none!important}.poster{box-shadow:none;width:100%;height:100vh}}
+body.capture{background:#fff;padding:0}
+body.capture .toolbar{display:none!important}
+body.capture .poster{box-shadow:none}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <b>2027 글로벌 현장학습 사업설명회 인쇄용 포스터 (12.14. 예정 · 장소 미정)</b>
+  <div class="btns">
+    <input id="qrIn" type="url" value="https://jaebong-choi.github.io/kmcu-global-2027/" placeholder="배포 URL 입력 시 QR 자동 갱신">
+    <button class="red" onclick="window.print()">PDF 저장 / 인쇄</button>
+    <a class="line" href="poster_2027.html">사전모집 포스터</a>
+    <a class="line" href="index.html">랜딩페이지</a>
+  </div>
+</div>
+
+<div class="poster">
+  <div class="top-stripe"></div>
+  <img class="wm-emblem" src="assets/img/emblem.png" alt="" aria-hidden="true">
+
+  <div class="p-main">
+    <header class="p-headbar">
+      <div class="p-brand">
+        <img class="emb" src="assets/img/emblem.png" alt="계명문화대학교 교표">
+        <img class="lg" src="assets/img/logo.png" alt="계명문화대학교">
+        <span>국제처 국제협력지원팀</span>
+      </div>
+      <div class="p-org">교육부 · 한국전문대학교육협의회 주관</div>
+    </header>
+
+    <section class="p-title-grid tnum">
+      <div>
+        <div class="p-kicker">2027학년도 전문대학 글로벌 현장학습(해외인턴십) 참가 희망자 대상</div>
+        <h1><span class="blue">2027</span> 글로벌 현장학습<br>사업설명회</h1>
+        <p class="p-sub">해외 어학연수 + 현지 인턴십 <b>16주</b>, 정규학점 최대 <b>24학점</b> 인정.<br>파견국가 · 지원금 · 지원자격 · 사전모집 방법을 한 번에 안내합니다.</p>
+      </div>
+      <div class="p-side-spec">
+        <div class="pss-item">
+          <div class="pk">DATE</div>
+          <div class="pv blue">2026. 12. 14.(월) 예정</div>
+        </div>
+        <div class="pss-item">
+          <div class="pk">TIME · PLACE</div>
+          <div class="pv tbd">시간·장소 추후 공지<small>확정 시 학과 및 홈페이지로 안내</small></div>
+        </div>
+        <div class="pss-item">
+          <div class="pk">AUDIENCE</div>
+          <div class="pv">관심 있는 재학생 누구나<small>복학예정자 · 전공심화과정 포함</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-media">
+      <div class="pm-left">
+        <img src="assets/img/malaysia_salon.jpg" alt="해외 현지 산업체 전공실습">
+        <span class="pm-cap">해외 현지 산업체 전공 현장실습</span>
+      </div>
+      <div class="pm-right">
+        <div class="pm-sub">
+          <img src="assets/img/canada_ece.jpg" alt="캐나다 유아교육트랙 연수단">
+          <span class="pm-cap">캐나다 유아교육트랙 연수단</span>
+        </div>
+        <div class="pm-sched tnum">
+          <div class="pms-head">
+            <h2>설명회에서 안내하는 내용</h2>
+            <span>예정 프로그램</span>
+          </div>
+          <ul class="pms-list">
+            <li><span class="no">01</span><span class="dd"><b>사업 구성</b> · 파견국가별 프로그램 소개</span></li>
+            <li><span class="no">02</span><span class="dd"><b>지원금</b> 및 학생 부담 비용 안내</span></li>
+            <li><span class="no">03</span><span class="dd"><b>지원자격</b> · 공인어학성적 기준</span></li>
+            <li><span class="no">04</span><span class="dd"><b>학점 인정</b> 및 파견 일정</span></li>
+            <li><span class="no">05</span><span class="dd"><b>사전모집 신청 방법</b> · 질의응답</span></li>
+          </ul>
+          <div class="pms-foot">※ 세부 순서와 소요 시간은 변경될 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-cream tnum">
+      <div class="pc-col">
+        <div class="ck">지원금 (1인 기준 · 국가별 상이)</div>
+        <div class="cv blue">600~1,080만 원</div>
+        <div class="cd">취업취약계층 우대선발 및 추가 지원금 지급</div>
+      </div>
+      <div class="pc-col">
+        <div class="ck">학점 인정</div>
+        <div class="cv red">최대 24학점</div>
+        <div class="cd">정규학점 인정 (교직 및 수강만으로 자격증이 발급되는 교과목 제외)</div>
+      </div>
+      <div class="pc-col">
+        <div class="ck">지원 자격</div>
+        <div class="cv">2학기 수료 · 평점 3.0</div>
+        <div class="cd">재학생 (전공심화·복학예정자 가능)<br>+ 공인어학성적 기준점수 이상</div>
+      </div>
+    </section>
+
+    <section class="p-notice-wrap tnum">
+      <div class="p-meta-row">
+        <div class="mk">사업 구성</div>
+        <div class="mv">해외어학연수(4~8주) + 해외인턴십(8~12주) <span class="sub">· 총 16주 이상 (유아교육트랙 제외)</span></div>
+      </div>
+      <div class="p-meta-row">
+        <div class="mk">파견국가</div>
+        <div class="mv">미국 · 영국 · 호주 · 말레이시아 · 일본 · 캐나다(유아교육트랙)</div>
+      </div>
+      <div class="p-meta-row">
+        <div class="mk">파견기간</div>
+        <div class="mv">2027학년도 2학기 (9월 ~ 12월) <span class="sub">· 유아교육트랙 2027년 6월 파견(12주)</span></div>
+      </div>
+      <div class="p-meta-row">
+        <div class="mk">학생 부담</div>
+        <div class="mv"><span class="sub">항공운임 일부, 식비, 현지교통비, 개인용돈 등</span></div>
+      </div>
+      <div class="p-meta-row">
+        <div class="mk">사전모집</div>
+        <div class="mv"><span class="hi">2026. 12. 21.(월) ~ 2027. 1. 8.(금) 17:00</span> <span class="sub">· 설명회 후 접수 시작</span></div>
+      </div>
+      <div class="p-tbd-banner">
+        <b>안내사항:</b> 파견국가·기관, 지원금액, 선발인원 및 세부 일정은 예정 사항이며, <b>자세한 사항은 2027년도 정부 사업 확정 후 별도 공고</b>됩니다.
+      </div>
+    </section>
+  </div>
+
+  <footer class="p-foot tnum">
+    <div class="pf-left">
+      <div class="pf-deadline">
+        <span class="badge">사업설명회</span>
+        <span>2026. 12. 14.(월) 예정 · 장소 추후 공지</span>
+      </div>
+      <div class="pf-contact">계명문화대학교 복지관 2층 국제처 · 053-589-7942 / 7886 · cjbong23@kmcu.ac.kr</div>
+      <div class="pf-note">설명회 참석이 어려운 학생도 QR 수요조사에 응답하면 모집 공고 시 우선 안내해 드립니다.</div>
+    </div>
+    <div class="pf-qr">
+      <img id="qrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=0d253d&data=https%3A%2F%2Fjaebong-choi.github.io%2Fkmcu-global-2027%2F" alt="지원자격 진단 QR코드">
+      <div class="qt">
+        <em>QR 스캔 → 사전 수요조사</em>
+        2분 참가 희망<br>사전 수요조사
+        <small>학과·어학·희망국가 입력</small>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+if (location.search.includes('capture=1')) document.body.classList.add('capture');
+document.getElementById('qrIn').addEventListener('input', e => {
+  const u = e.target.value.trim() || 'https://jaebong-choi.github.io/kmcu-global-2027/';
+  document.getElementById('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&color=0d253d&data=' + encodeURIComponent(u);
+});
+</script>
+</body>
+</html>
