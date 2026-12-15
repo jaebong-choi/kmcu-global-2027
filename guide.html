@@ -219,7 +219,9 @@ h3{font-size:19px;line-height:1.35;letter-spacing:-.015em}
   border:1px solid rgba(255,255,255,.16);background:#071526;
   aspect-ratio:16/9;
 }
-.video-box iframe{width:100%;height:100%;border:0;display:block}
+.video-box iframe,.video-box video{width:100%;height:100%;border:0;display:block}
+.brief-video{margin-bottom:56px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brief-video .lead{max-width:720px;margin-bottom:24px}
 .dark-points{
   list-style:none;margin:0 0 24px;padding:0;
   border-top:1px solid rgba(255,255,255,.14);
@@ -602,6 +604,7 @@ body.diag main,body.diag footer{display:none}
       <span>2027 글로벌 현장학습 사전모집</span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#briefing" data-home>설명 영상</a>
       <a href="#video" data-home>현장 영상</a>
       <a href="#countries" data-home>파견기관</a>
       <a href="#tracks" data-home>전형 비교</a>
@@ -713,6 +716,17 @@ body.diag main,body.diag footer{display:none}
   <!-- 2. 딥 네이비 시네마틱 홍보영상 & 현장 기록 밴드 -->
   <section class="sec dark" id="video">
     <div class="wrap">
+      <div class="brief-video" id="briefing">
+        <div class="kicker">사업설명회 다시 보기 · 약 10분</div>
+        <h2>설명회 내용을 영상으로 정리했습니다</h2>
+        <p class="lead">파견기관, 지원금, 지원자격, 일정, 학점 인정을 차례로 설명합니다. 2027년 사업은 아직 확정 전이라 2026년 기준으로 안내하며, 정식 공고에서 내용이 바뀔 수 있습니다.</p>
+        <div class="video-box">
+          <video controls playsinline preload="none" poster="assets/video/guide_poster.jpg" title="2027 글로벌 현장학습 사업설명회 영상">
+            <source src="assets/video/global2027_guide.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
       <div class="video-grid">
         <div class="video-box">
           <iframe
